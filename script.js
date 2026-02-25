@@ -88,6 +88,8 @@ const receptek = [
 const osszetevokTarto = document.getElementById("osszetevok");
 const eredmenyTarto = document.getElementById("eredmenyek");
 
+const keresGomb = document.getElementById("keres");
+
 function hozzavalokListazasa(receptek) {
     const hozzavalokSet = new Set();
     receptek.forEach(recept => {
@@ -115,29 +117,11 @@ function hozzavalokMegjelenitese(hozzavalok) {
 }
 
 function receptekKeresese(receptek) {
-    const talalatok = receptek.filter(recept => {
-        if (tojas && !recept.hozzavalok.includes("tojás")) {
-            return false;
-        }
-        if (liszt && !recept.hozzavalok.includes("liszt")) {
-            return false;
-        }
-        if (tej && !recept.hozzavalok.includes("tej")) {
-            return false;
-        }
-        if (cukor && !recept.hozzavalok.includes("cukor")) {
-            return false;
-        }
-        if (sajt && !recept.hozzavalok.includes("sajt")) {
-            return false;
-        }
-        if (paradicsom && !recept.hozzavalok.includes("paradicsom")) {
-            return false;
-        }
-        return true;
-    });
+    const kivasztottHozzavalok = Array.from(document.querySelectorAll("#osszetevok input[type='checkbox']:checked")).map(checkbox => checkbox.value);
 
-    return talalatok;
+    return receptek.filter(recept => 
+        kivasztottHozzavalok.every(hozzavalo => recept.hozzavalok.includes(hozzavalo))
+    );
 }
 
 function receptekMegjelenitese(talalatok) {
@@ -155,7 +139,12 @@ function receptekMegjelenitese(talalatok) {
     });
 }
 
-document.getElementById("keres").addEventListener("click", () => {
+document.addEventListener("DOMContentLoaded", () => {
+    const hozzavalok = hozzavalokListazasa(receptek);
+    hozzavalokMegjelenitese(hozzavalok);
+});
+
+keresGomb.addEventListener("click", () => {
     const talalatok = receptekKeresese(receptek);
     receptekMegjelenitese(talalatok);
 });
