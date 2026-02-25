@@ -85,16 +85,36 @@ const receptek = [
     }
 ];
 
-const eredmenyTarto = document.getElementById("eredmeny");
+const osszetevokTarto = document.getElementById("osszetevok");
+const eredmenyTarto = document.getElementById("eredmenyek");
+
+function hozzavalokListazasa(receptek) {
+    const hozzavalokSet = new Set();
+    receptek.forEach(recept => {
+        recept.hozzavalok.forEach(hozzavalo => {
+            hozzavalokSet.add(hozzavalo);
+        });
+    });
+    return Array.from(hozzavalokSet);
+}
+
+function hozzavalokMegjelenitese(hozzavalok) {
+    hozzavalok.forEach(hozzavalo => {
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = hozzavalo;
+        checkbox.value = hozzavalo;
+        const label = document.createElement("label");
+        label.htmlFor = hozzavalo;
+        label.textContent = hozzavalo;
+        const div = document.createElement("div");
+        div.appendChild(checkbox);
+        div.appendChild(label);
+        osszetevokTarto.appendChild(div);
+    });
+}
 
 function receptekKeresese(receptek) {
-    const tojas = tojasSelect.value === "igen";
-    const liszt = lisztSelect.value === "igen";
-    const tej = tejSelect.value === "igen";
-    const cukor = cukorSelect.value === "igen";
-    const sajt = sajtSelect.value === "igen";
-    const paradicsom = paradicsomSelect.value === "igen";
-
     const talalatok = receptek.filter(recept => {
         if (tojas && !recept.hozzavalok.includes("tojás")) {
             return false;
@@ -122,6 +142,11 @@ function receptekKeresese(receptek) {
 
 function receptekMegjelenitese(talalatok) {
     eredmenyTarto.innerHTML = "";
+
+    if (talalatok.length === 0) {
+        eredmenyTarto.textContent = "Nincs találat.";
+        return;
+    }
 
     talalatok.forEach(recept => {
         const receptDiv = document.createElement("div");
