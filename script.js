@@ -84,3 +84,53 @@ const receptek = [
         hozzavalok: ["tojás", "sajt", "só"]
     }
 ];
+
+const eredmenyTarto = document.getElementById("eredmeny");
+
+function receptekKeresese(receptek) {
+    const tojas = tojasSelect.value === "igen";
+    const liszt = lisztSelect.value === "igen";
+    const tej = tejSelect.value === "igen";
+    const cukor = cukorSelect.value === "igen";
+    const sajt = sajtSelect.value === "igen";
+    const paradicsom = paradicsomSelect.value === "igen";
+
+    const talalatok = receptek.filter(recept => {
+        if (tojas && !recept.hozzavalok.includes("tojás")) {
+            return false;
+        }
+        if (liszt && !recept.hozzavalok.includes("liszt")) {
+            return false;
+        }
+        if (tej && !recept.hozzavalok.includes("tej")) {
+            return false;
+        }
+        if (cukor && !recept.hozzavalok.includes("cukor")) {
+            return false;
+        }
+        if (sajt && !recept.hozzavalok.includes("sajt")) {
+            return false;
+        }
+        if (paradicsom && !recept.hozzavalok.includes("paradicsom")) {
+            return false;
+        }
+        return true;
+    });
+
+    return talalatok;
+}
+
+function receptekMegjelenitese(talalatok) {
+    eredmenyTarto.innerHTML = "";
+
+    talalatok.forEach(recept => {
+        const receptDiv = document.createElement("div");
+        receptDiv.textContent = recept.nev;
+        eredmenyTarto.appendChild(receptDiv);
+    });
+}
+
+document.getElementById("keres").addEventListener("click", () => {
+    const talalatok = receptekKeresese(receptek);
+    receptekMegjelenitese(talalatok);
+});
