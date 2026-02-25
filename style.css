@@ -1,0 +1,25 @@
+body{
+    background-color: antiquewhite;
+    color: rgb(61, 61, 61);
+    font-family:  Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+
+}
+div{
+    margin: 10px 200px;
+    padding: 20px;
+    border: 1px solid rgb(255, 227, 205);
+    box-shadow: 0 0 10px rgb(255, 227, 205);
+    border-radius: 10px;
+    background-color: rgb(250, 243, 235);
+}
+h2{
+    font-size: 140%;
+ }
+input[type="button"]{
+    background-color: rgb(255, 227, 196);
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 100%;
+    cursor: pointer;}
