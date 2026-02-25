@@ -86,9 +86,9 @@ const receptek = [
 ];
 
 const osszetevokTarto = document.getElementById("osszetevok");
-const eredmenyTarto = document.getElementById("eredmenyek");
+const eredmenyTarto = document.getElementById("results");
 
-const keresGomb = document.getElementById("keres");
+const keresGomb = document.getElementById("searchButton");
 
 function hozzavalokListazasa(receptek) {
     const hozzavalokSet = new Set();
