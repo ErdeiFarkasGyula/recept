@@ -84,3 +84,67 @@ const receptek = [
         hozzavalok: ["tojás", "sajt", "só"]
     }
 ];
+
+const osszetevokTarto = document.getElementById("osszetevok");
+const eredmenyTarto = document.getElementById("eredmenyek");
+
+const keresGomb = document.getElementById("keres");
+
+function hozzavalokListazasa(receptek) {
+    const hozzavalokSet = new Set();
+    receptek.forEach(recept => {
+        recept.hozzavalok.forEach(hozzavalo => {
+            hozzavalokSet.add(hozzavalo);
+        });
+    });
+    return Array.from(hozzavalokSet);
+}
+
+function hozzavalokMegjelenitese(hozzavalok) {
+    hozzavalok.forEach(hozzavalo => {
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = hozzavalo;
+        checkbox.value = hozzavalo;
+        const label = document.createElement("label");
+        label.htmlFor = hozzavalo;
+        label.textContent = hozzavalo;
+        const div = document.createElement("div");
+        div.appendChild(checkbox);
+        div.appendChild(label);
+        osszetevokTarto.appendChild(div);
+    });
+}
+
+function receptekKeresese(receptek) {
+    const kivasztottHozzavalok = Array.from(document.querySelectorAll("#osszetevok input[type='checkbox']:checked")).map(checkbox => checkbox.value);
+
+    return receptek.filter(recept => 
+        kivasztottHozzavalok.every(hozzavalo => recept.hozzavalok.includes(hozzavalo))
+    );
+}
+
+function receptekMegjelenitese(talalatok) {
+    eredmenyTarto.innerHTML = "";
+
+    if (talalatok.length === 0) {
+        eredmenyTarto.textContent = "Nincs találat.";
+        return;
+    }
+
+    talalatok.forEach(recept => {
+        const receptDiv = document.createElement("div");
+        receptDiv.textContent = recept.nev;
+        eredmenyTarto.appendChild(receptDiv);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const hozzavalok = hozzavalokListazasa(receptek);
+    hozzavalokMegjelenitese(hozzavalok);
+});
+
+keresGomb.addEventListener("click", () => {
+    const talalatok = receptekKeresese(receptek);
+    receptekMegjelenitese(talalatok);
+});
